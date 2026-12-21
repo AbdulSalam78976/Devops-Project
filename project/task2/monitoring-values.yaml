@@ -1,0 +1,9 @@
+# kube-prometheus-stack values: make Prometheus scrape the Kube-Eagle exporter
+prometheus:
+  prometheusSpec:
+    additionalScrapeConfigs:
+      - job_name: kube-eagle
+        static_configs:
+          - targets: ["kube-eagle.monitoring.svc.cluster.local:8080"]
+grafana:
+  adminPassword: admin123

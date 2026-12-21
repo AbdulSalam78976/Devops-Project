@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USER:-yourdockerhubuser}/cms-backend:latest
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/cms
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USER:-yourdockerhubuser}/cms-frontend:latest
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+  uploads:

@@ -1,0 +1,46 @@
+name: CI/CD - build, push & deploy on release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+
+env:
+  TAG: ${{ github.event.release.tag_name || github.sha }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: project/task1/${{ matrix.service }}
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/cms-${{ matrix.service }}:${{ env.TAG }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/cms-${{ matrix.service }}:latest
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted # GitHub runner installed on the Fedora VM that hosts the cluster
+    steps:
+      - name: Roll out new images
+        run: |
+          U=${{ secrets.DOCKERHUB_USERNAME }}
+          kubectl -n cms set image deployment/backend  backend=$U/cms-backend:${TAG}
+          kubectl -n cms set image deployment/frontend frontend=$U/cms-frontend:${TAG}
+          kubectl -n cms rollout status deployment/backend  --timeout=180s
+          kubectl -n cms rollout status deployment/frontend --timeout=180s
+          kubectl -n cms get pods -o wide
