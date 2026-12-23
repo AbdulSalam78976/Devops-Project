@@ -1,6 +1,6 @@
 # DevOps Project – Complaint Management System (CMS)
 
-Final year project: **Complaint Management System**
+
 - **Frontend:** Flutter (built for web, served by nginx)
 - **Backend:** Node.js / Express REST API
 - **Database:** MongoDB
