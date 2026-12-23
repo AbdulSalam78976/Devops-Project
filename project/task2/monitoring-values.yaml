@@ -7,3 +7,10 @@ prometheus:
           - targets: ["kube-eagle.monitoring.svc.cluster.local:8080"]
 grafana:
   adminPassword: admin123
+alertmanager:
+  enabled: false
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false

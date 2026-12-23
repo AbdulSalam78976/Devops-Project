@@ -57,7 +57,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: DOCKERHUB_USER/cms-backend:latest
+          image: abdulsalam78976/cms-backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 4000
@@ -102,7 +102,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: DOCKERHUB_USER/cms-frontend:latest
+          image: abdulsalam78976/cms-frontend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80

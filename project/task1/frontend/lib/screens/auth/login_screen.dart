@@ -33,7 +33,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 30),
                   Text(
-                    "Welcome to Our Platform",
+                    "CMS Devops Project",
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppPalette.secondaryColor,
@@ -97,7 +97,7 @@ class LoginScreen extends StatelessWidget {
             Image.asset('assets/images/cms-logo.png', height: 150),
             const SizedBox(height: 20),
             Text(
-              "Welcome Back",
+              "CMS Devops Project",
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppPalette.primaryColor,

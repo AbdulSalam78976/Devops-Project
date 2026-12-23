@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Complaint Management System',
+      title: 'CMS Devops Project',
       debugShowCheckedModeBanner: false,
       theme: AppTheme,
       initialRoute: RouteName.splashScreen,
